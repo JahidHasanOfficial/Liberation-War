@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribute & Contact | Liberation War Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        .contact-info-box {
+            background: var(--glass);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+        .info-item {
+            margin-bottom: 2rem;
+        }
+        .info-item h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+        .info-item p {
+            color: var(--text-main);
+            font-size: 1.1rem;
+        }
+        #submit-success {
+            display: none;
+            background: rgba(0, 106, 78, 0.2);
+            border: 1px solid var(--primary);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        @media (max-width: 992px) {
+            .contact-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">LW<span>Archive</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="documents.html">Documents</a></li>
+                <li><a href="interviews.html">Interviews</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="active">Contribution</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 10rem;">
+        <div class="section-title">
+            <h2>Add to the History</h2>
+            <p style="color: var(--text-muted);">Share documents, photos, or testimonies to help us grow the archive</p>
+            <div class="underline"></div>
+        </div>
+
+        <div class="contact-container" style="margin-bottom: 8rem;">
+            <div class="contact-info-box">
+                <div class="info-item">
+                    <h4>Office Address</h4>
+                    <p>Liberation War Museum Complex,<br>Agargaon, Dhaka, Bangladesh</p>
+                </div>
+                <div class="info-item">
+                    <h4>Direct Email</h4>
+                    <p>archive@liberationwar.org.bd</p>
+                </div>
+                <div class="info-item">
+                    <h4>Preservation Hotline</h4>
+                    <p>+880 1711-000000</p>
+                </div>
+                <div style="margin-top: 3rem;">
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">We are actively looking for personal diaries, letters written from the front, and unpublished photographs from international journalists.</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <div id="submit-success">Thank you! Your material has been submitted for review.</div>
+                <form id="contribForm" onsubmit="handleContribution(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="yourname@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject / Material Type</label>
+                        <select id="subject" class="form-control">
+                            <option value="photo">Historical Photograph</option>
+                            <option value="doc">Official Document</option>
+                            <option value="interview">Recorded Interview</option>
+                            <option value="other">Inquiry / Feedback</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Description of Material</label>
+                        <textarea id="message" class="form-control" rows="5" placeholder="Tell us about the significance of this material..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="file">Upload File (Images, PDF, Audio)</label>
+                        <input type="file" id="file" class="form-control" style="padding: 0.8rem;">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Submit Contribution</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Liberation War Archive Project. "Born of blood, preserved for eternity."</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function handleContribution(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = 'Uploading...';
+            btn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                document.getElementById('contribForm').style.display = 'none';
+                document.getElementById('submit-success').style.display = 'block';
+                window.scrollTo({ top: 300, behavior: 'smooth' });
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

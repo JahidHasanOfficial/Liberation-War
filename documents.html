@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historical Documents | Liberation War Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .filter-bar {
+            margin-bottom: 3rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .doc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .doc-item {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        .doc-item:hover {
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.07);
+        }
+        .doc-info h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .doc-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .doc-tag {
+            display: inline-block;
+            padding: 2px 10px;
+            background: rgba(0, 106, 78, 0.2);
+            color: var(--primary);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+        @media (max-width: 600px) {
+            .doc-item { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">LW<span>Archive</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="documents.html" class="active">Documents</a></li>
+                <li><a href="interviews.html">Interviews</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contribution</a></li>
+            </ul>
+            <a href="contact.html" class="btn" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;">Contribute</a>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 10rem;">
+        <div class="section-title">
+            <h2>Archive Catalog</h2>
+            <p style="color: var(--text-muted);">Declarations, Treaties, and Official Correspondence</p>
+            <div class="underline"></div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All Documents</button>
+            <button class="filter-btn" data-filter="treaty">Treaties</button>
+            <button class="filter-btn" data-filter="declaration">Declarations</button>
+            <button class="filter-btn" data-filter="official">Official Correspondence</button>
+        </div>
+
+        <div class="doc-list" id="docContainer">
+            <!-- Document 1 -->
+            <div class="doc-item" data-category="declaration">
+                <div class="doc-info">
+                    <span class="doc-tag">Declaration</span>
+                    <h3>The Proclamation of Independence</h3>
+                    <p class="doc-meta">Published: April 10, 1971 | Source: Provisional Government of Bangladesh</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">The legal document that formally established the Republic as a sovereign state.</p>
+                </div>
+                <a href="#" class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.8rem;">View Document</a>
+            </div>
+
+            <!-- Document 2 -->
+            <div class="doc-item" data-category="treaty">
+                <div class="doc-info">
+                    <span class="doc-tag">Treaty</span>
+                    <h3>Instrument of Surrender</h3>
+                    <p class="doc-meta">Signed: December 16, 1971 | Source: Military Archives</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">The historic agreement signed by Lt. Gen. A.A.K. Niazi at the Suhrawardy Udyan.</p>
+                </div>
+                <a href="#" class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.8rem;">View Document</a>
+            </div>
+
+            <!-- Document 3 -->
+            <div class="doc-item" data-category="official">
+                <div class="doc-info">
+                    <span class="doc-tag">Official</span>
+                    <h3>Letter to the UN Secretary-General</h3>
+                    <p class="doc-meta">Dated: June 15, 1971 | Source: Diplomatic Records</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Urgent request for international intervention regarding the humanitarian crisis.</p>
+                </div>
+                <a href="#" class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.8rem;">View Document</a>
+            </div>
+
+            <!-- Document 4 -->
+            <div class="doc-item" data-category="declaration">
+                <div class="doc-info">
+                    <span class="doc-tag">Declaration</span>
+                    <h3>Six Point Movement Original Text</h3>
+                    <p class="doc-meta">Year: 1966 | Source: Sheikh Mujibur Rahman Personal Archives</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">The foundational document outlining the demand for autonomy.</p>
+                </div>
+                <a href="#" class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.8rem;">View Document</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Liberation War Archive Project. "Born of blood, preserved for eternity."</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
